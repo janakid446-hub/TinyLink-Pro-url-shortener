@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | TinyLink Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <div class="page-shell">
+    <header class="navbar">
+      <a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-link"></i></span><span>TinyLink Pro</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/"><i class="fa-solid fa-house"></i>Home</a>
+        <a href="/dashboard" class="active"><i class="fa-solid fa-chart-line"></i>Dashboard</a>
+      </nav>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </header>
+
+    <main class="dashboard-main section-fade" id="mainContent">
+      <section class="section-heading">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="dashboard-subtitle">Manage and analyze all your shortened links.</p>
+        </div>
+      </section>
+
+      <section class="stats-grid dashboard-stats">
+        <article class="stat-card glass-card"><span><i class="fa-solid fa-link"></i></span><p>Total Links</p><strong class="count-up" data-stat="total_links">0</strong></article>
+        <article class="stat-card glass-card"><span><i class="fa-solid fa-arrow-pointer"></i></span><p>Total Clicks</p><strong class="count-up" data-stat="total_clicks">0</strong></article>
+        <article class="stat-card glass-card"><span><i class="fa-solid fa-trophy"></i></span><p>Most Popular Link</p><strong data-stat="most_popular">-</strong></article>
+        <article class="stat-card glass-card"><span><i class="fa-solid fa-calendar-day"></i></span><p>Clicks Today</p><strong class="count-up" data-stat="clicks_today">0</strong></article>
+      </section>
+
+      <section class="toolbar glass-card">
+        <div class="input-row">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="search" placeholder="Search by URL or short code...">
+        </div>
+        <div class="input-row select-row">
+          <i class="fa-solid fa-arrow-down-wide-short"></i>
+          <select id="sortInput">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="clicks">Most Clicked</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="table-card glass-card">
+        <div class="responsive-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Short URL</th>
+                <th>Original URL</th>
+                <th>Clicks</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="linksTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="analytics-title"><i class="fa-solid fa-chart-area"></i>Click Analytics</div>
+      <section class="chart-card glass-card">
+        <div class="chart-wrap">
+          <canvas id="clickChart"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">© 2025 TinyLink Pro. Fast, reliable URL shortening.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

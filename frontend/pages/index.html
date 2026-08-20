@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyLink Pro | URL Shortener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <div class="page-shell">
+    <header class="navbar">
+      <a class="brand" href="/" aria-label="TinyLink Pro home">
+        <span class="brand-mark"><i class="fa-solid fa-link"></i></span>
+        <span>TinyLink Pro</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/" class="active"><i class="fa-solid fa-house"></i>Home</a>
+        <a href="/dashboard"><i class="fa-solid fa-chart-line"></i>Dashboard</a>
+      </nav>
+      <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </header>
+
+    <main id="mainContent">
+      <section class="hero section-fade">
+        <div class="hero-copy">
+          <p class="eyebrow hero-badge"><i class="fa-solid fa-bolt"></i>Lightning-Fast URL Shortening</p>
+          <h1>Shorten Your Links,<span>Amplify Your Reach</span></h1>
+          <p class="hero-description">Transform long URLs into powerful short links. Track every click, generate QR codes, and manage all your links from one dashboard.</p>
+        </div>
+
+        <form class="shorten-panel glass-card slide-up" id="shortenForm">
+          <label for="urlInput">Destination URL</label>
+          <div class="shorten-top-row">
+            <div class="input-row">
+              <i class="fa-solid fa-globe"></i>
+            <input id="urlInput" name="url" type="url" placeholder="Paste your long URL here..." autocomplete="url" required>
+            </div>
+            <button class="primary-button" type="submit">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              Shorten
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label for="aliasInput">Custom alias</label>
+              <div class="input-row">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <input id="aliasInput" name="custom_alias" type="text" placeholder="Custom alias (optional)" maxlength="32" autocomplete="off" pattern="[A-Za-z0-9_-]{3,32}">
+              </div>
+            </div>
+            <div>
+              <label for="expiryInput">Expiry</label>
+              <div class="input-row select-row">
+                <i class="fa-solid fa-clock"></i>
+                <select id="expiryInput" name="expiry">
+                  <option value="never">Never expires</option>
+                  <option value="1d">1 Day</option>
+                  <option value="7d">7 Days</option>
+                  <option value="30d">30 Days</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="result-card glass-card hidden" id="resultCard" aria-live="polite">
+        <div>
+          <p class="eyebrow">Your short URL</p>
+          <h2 id="shortUrlText"></h2>
+        </div>
+        <div class="action-group">
+          <button class="secondary-button" id="copyResult" type="button"><i class="fa-regular fa-copy"></i>Copy</button>
+          <a class="secondary-button" id="openResult" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open<span class="sr-only"> in a new tab</span></a>
+          <a class="secondary-button" id="qrResult"><i class="fa-solid fa-qrcode"></i>QR</a>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Platform statistics">
+        <article class="stat-card glass-card">
+          <span><i class="fa-solid fa-link"></i></span>
+          <p>Total Links</p>
+          <strong class="count-up" data-stat="total_links">0</strong>
+        </article>
+        <article class="stat-card glass-card">
+          <span><i class="fa-solid fa-arrow-pointer"></i></span>
+          <p>Total Redirects</p>
+          <strong class="count-up" data-stat="total_clicks">0</strong>
+        </article>
+        <article class="stat-card glass-card">
+          <span><i class="fa-solid fa-signal"></i></span>
+          <p>Uptime</p>
+          <strong data-stat="uptime">99.9%</strong>
+        </article>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <div>
+            <h2>Recent Links</h2>
+          </div>
+        </div>
+        <div class="link-list" id="recentLinks"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">© 2025 TinyLink Pro. Fast, reliable URL shortening.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
