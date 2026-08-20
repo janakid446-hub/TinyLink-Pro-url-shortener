@@ -108,6 +108,26 @@ TinyLink Pro includes several backend safeguards:
 
 ---
 
+## 📸 Application Preview
+
+### 🏠 Home Page
+
+![TinyLink Pro Home](screenshots/home.png)
+
+### 📊 Analytics Dashboard
+
+![TinyLink Pro Dashboard](screenshots/dashboard.png)
+
+### 📱 QR Code Generator
+
+![TinyLink Pro QR Code](screenshots/qr-code.png)
+
+### 🌙 Dark Mode
+
+![TinyLink Pro Dark Mode](screenshots/dark-mode.png)
+
+---
+
 ## 🧰 Tech Stack
 
 | Layer             | Technologies                                 |
@@ -201,7 +221,7 @@ tinylink-pro/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/tinylink-pro.git
+git clone https://github.com/janakid446-hub/TinyLink-Pro-url-shortener.git
 cd tinylink-pro
 ```
 
