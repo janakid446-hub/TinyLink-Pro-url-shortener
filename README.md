@@ -128,6 +128,15 @@ TinyLink Pro includes several backend safeguards:
 
 ---
 
+## 🌐 Live Demo
+
+🚀 **Try TinyLink Pro:**  
+👉 [**Launch TinyLink Pro**] https://tinylink-pro-url-shortener.onrender.com
+
+> The application is deployed using Render and runs as a Flask WSGI application.
+
+---
+
 ## 🧰 Tech Stack
 
 | Layer             | Technologies                                 |
@@ -543,8 +552,6 @@ TinyLink Pro demonstrates practical full-stack development concepts including:
 **Janaki**
 
 B.Tech — Artificial Intelligence and Data Science
-
-Dhanalakshmi Srinivasan Engineering College
 
 ---
 
